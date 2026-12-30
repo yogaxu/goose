@@ -319,6 +319,9 @@ func runGoMigration(
 	if fn == nil && !recordVersion {
 		return nil
 	}
+	if !legacyStoreSupportsTx(store) {
+		return runGoMigrationNoTxDialect(ctx, db, fn, version, direction, recordVersion)
+	}
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return fmt.Errorf("failed to begin transaction: %w", err)

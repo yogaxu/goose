@@ -206,7 +206,7 @@ func (p *Provider) runIndividually(
 	m *Migration,
 	direction bool,
 ) error {
-	useTx, err := useTx(m, direction)
+	useTx, err := p.migrationUseTx(m, direction)
 	if err != nil {
 		return err
 	}
@@ -381,9 +381,9 @@ func (p *Provider) tryEnsureVersionTable(ctx context.Context, conn *sql.Conn) er
 			return fmt.Errorf("check if version table exists: %w", err)
 		}
 
-		if p.cfg.isolateDDL {
-			// If isolation is enabled, we create the version table separately to ensure subsequent
-			// DML operations are not mixed with DDL.
+		if p.cfg.isolateDDL || !p.supportsTx() {
+			// If isolation is enabled, or the dialect does not support transactions, create the
+			// version table and insert the initial version separately.
 			if err := p.store.CreateVersionTable(ctx, conn); err != nil {
 				return retry.RetryableError(fmt.Errorf("create version table: %w", err))
 			}

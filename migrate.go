@@ -261,6 +261,9 @@ func EnsureDBVersionContext(ctx context.Context, db *sql.DB) (int64, error) {
 // createVersionTable creates the db version table and inserts the
 // initial 0 value into it.
 func createVersionTable(ctx context.Context, db *sql.DB) error {
+	if !legacyStoreSupportsTx(store) {
+		return createVersionTableNoTx(ctx, db)
+	}
 	txn, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return err

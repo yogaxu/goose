@@ -65,6 +65,8 @@ func SetDialect(s string) error {
 		d = DialectTurso
 	case "starrocks":
 		d = DialectStarrocks
+	case "tdengine":
+		d = DialectTDengine
 	default:
 		return fmt.Errorf("%q: unknown dialect", s)
 	}

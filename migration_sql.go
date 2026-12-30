@@ -24,6 +24,7 @@ func runSQLMigration(
 	direction bool,
 	noVersioning bool,
 ) error {
+	useTx = legacySQLUseTx(useTx)
 	if useTx {
 		// TRANSACTION.
 

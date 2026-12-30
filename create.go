@@ -53,7 +53,7 @@ func CreateWithTemplate(db *sql.DB, dir string, tmpl *template.Template, name, m
 		if migrationType == "go" {
 			tmpl = goSQLMigrationTemplate
 		} else {
-			tmpl = sqlMigrationTemplate
+			tmpl = sqlMigrationTemplateForStore()
 		}
 	}
 
